@@ -13,7 +13,9 @@
 
         var hasShortCode = params.get('c') || params.get('code');
         var hasLegacyTag = (params.get('mk') || params.get('mkId')) && params.get('tagId');
-        if (!hasShortCode && !hasLegacyTag) return;
+        var dlMode = (params.get('dl') || '').toLowerCase();
+        var hasDashLink = (dlMode === 'v' || dlMode === 'o') && (params.get('tag') || params.get('tagId')) && (params.get('sg') || params.get('mki') || params.get('mkiId'));
+        if (!hasShortCode && !hasLegacyTag && !hasDashLink) return;
 
         var ua = navigator.userAgent || '';
         var isAndroid = /Android/i.test(ua);
